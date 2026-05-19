@@ -1,0 +1,1 @@
+<p>To apply my knowledge in IT, programming, and networking to solve real-world problems.</p>
