@@ -1,5 +1,4 @@
 <?php
-// Variables for easy updates
 $name = "Joschka Gabriel T. Atabelo";
 $age = "Age: 20";
 $birthday = "Birthday: 01/26/2006";

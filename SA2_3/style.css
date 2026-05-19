@@ -1,4 +1,3 @@
-/* --- UNIVERSAL RESET --- */
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +15,7 @@ body {
     color: #f1f1f1;
 }
 
-/* --- MAIN CONTAINER --- */
+
 .resume-container {
     max-width: 800px;
     width: 100%;
@@ -28,7 +27,7 @@ body {
     position: relative;
 }
 
-/* Futuristic background glow effect */
+
 .resume-container::before {
     content: "";
     position: absolute;
@@ -37,7 +36,7 @@ body {
     pointer-events: none;
 }
 
-/* --- HEADER SECTION --- */
+
 .header-section {
     display: grid;
     grid-template-columns: 220px 1fr;
@@ -53,7 +52,7 @@ body {
     border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* --- AVATAR GLOW --- */
+
 .avatar {
     width: 125px;
     height: 125px;
@@ -70,7 +69,7 @@ body {
     object-fit: cover;
 }
 
-/* --- PERSONAL INFO (Tightened) --- */
+
 .personal-info-box {
     padding: 20px;
     display: flex;
@@ -84,18 +83,18 @@ body {
     color: #ffffff;
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin-bottom: 5px; /* Minimal gap below name */
+    margin-bottom: 5px;
     text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
 }
 
 .personal-info-box p {
     color: #b0b0b0;
     font-size: 0.9rem;
-    margin: 1px 0; /* Extremely tight vertical spacing */
+    margin: 1px 0;
     line-height: 1.4;
 }
 
-/* --- ROW SECTIONS --- */
+
 .row-section {
     padding: 20px 40px;
     text-align: center;
@@ -112,7 +111,41 @@ body {
     border-bottom: none;
 }
 
-/* --- SECTION TITLES --- */
+
+a.row-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+}
+
+a.row-link:hover {
+    background: rgba(0, 229, 255, 0.06);
+}
+
+a.row-link:hover .section-title {
+    color: #80f0ff;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+a.row-link .section-title::after {
+    content: "›";
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    color: #00e5ff;
+    opacity: 0.5;
+    transition: opacity 0.3s, right 0.3s;
+}
+
+a.row-link:hover .section-title::after {
+    opacity: 1;
+    right: 32px;
+}
+
+
 .section-title {
     color: #00e5ff;
     font-size: 0.95rem;
@@ -124,6 +157,7 @@ body {
     justify-content: center;
     align-items: center;
     gap: 8px;
+    position: relative;
 }
 
 .section-title::before {
@@ -132,14 +166,19 @@ body {
     filter: drop-shadow(0 0 5px #00e5ff);
 }
 
-/* --- CONTENT TEXT --- */
+/* When section-title is inside a page (no margin-bottom needed if no content below) */
+a.row-link .section-title {
+    margin-bottom: 0;
+}
+
+
 .content {
     color: #d1d1d1;
     font-size: 0.9rem;
     line-height: 1.5;
+    margin-top: 10px;
 }
 
-/* Tighten spaces between lines in content */
 .content p {
     margin: 2px 0;
 }
@@ -148,7 +187,34 @@ body {
     color: #ffffff;
 }
 
-/* --- RESPONSIVE FIX --- */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 40px;
+    color: #00e5ff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    transition: opacity 0.3s, gap 0.3s;
+}
+
+.back-btn::before {
+    content: "‹";
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.back-btn:hover {
+    opacity: 1;
+    gap: 12px;
+}
+
+
 @media (max-width: 650px) {
     .header-section {
         grid-template-columns: 1fr;
@@ -159,5 +225,124 @@ body {
     }
     .personal-info-box {
         padding: 30px 15px;
+    }
+    a.row-link .section-title::after {
+        right: 20px;
+    }
+}
+.section-content {
+    margin-top: 15px;
+    animation: fadeIn 0.4s ease;
+}
+
+.section-content p {
+    color: #d6d6d6;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-align: justify;
+    padding: 0 10px;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(5px);
+}
+
+.info-table th {
+    background: rgba(0, 229, 255, 0.12);
+    color: #00e5ff;
+    padding: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.info-table td {
+    padding: 14px;
+    color: #d8d8d8;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s ease;
+}
+
+.info-table tr:hover td {
+    background: rgba(0, 229, 255, 0.05);
+    color: #ffffff;
+}
+
+/* Remove bottom border on last row */
+.info-table tr:last-child td {
+    border-bottom: none;
+}
+
+.skills-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+    padding: 0;
+}
+
+.skills-list li {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    color: #e6e6e6;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.skills-list li:hover {
+    transform: translateY(-3px);
+    border-color: #00e5ff;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+    background: rgba(0, 229, 255, 0.05);
+}
+
+
+.skills-list li::before {
+    content: "•";
+    color: #00e5ff;
+    font-size: 1rem;
+    margin-right: 8px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .section-content p {
+        text-align: left;
+        font-size: 0.9rem;
+    }
+
+    .info-table th,
+    .info-table td {
+        padding: 10px;
+        font-size: 0.8rem;
+    }
+
+    .skills-list {
+        grid-template-columns: 1fr;
     }
 }
